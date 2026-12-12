@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Save named places on a map in your browser."
+    />
+    <title>My Map Points</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <p class="eyebrow">A simple GIS project</p>
+        <h1>My Map Points</h1>
+        <p>Click anywhere on the map, give the place a name, and save it.</p>
+      </header>
+
+      <section class="workspace" aria-label="Map and saved points">
+        <div class="map-panel">
+          <div id="map" aria-label="Interactive map">
+            <p id="map-error" class="map-error" role="status" hidden>
+              Map tiles could not be loaded. Check your internet connection or
+              network access.
+            </p>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <section class="save-panel" aria-labelledby="save-heading">
+            <h2 id="save-heading">Save a place</h2>
+            <p id="selection-help">Click the map to choose a location.</p>
+            <p id="coordinates" class="coordinates" aria-live="polite">
+              No location selected
+            </p>
+            <form id="point-form">
+              <label for="point-name">Place name</label>
+              <input
+                id="point-name"
+                name="point-name"
+                type="text"
+                maxlength="80"
+                placeholder="For example, campus"
+                autocomplete="off"
+                required
+              />
+              <button id="save-button" type="submit" disabled>Save point</button>
+            </form>
+            <p id="status-message" class="status-message" role="status"></p>
+          </section>
+
+          <section class="saved-panel" aria-labelledby="saved-heading">
+            <div class="saved-heading">
+              <h2 id="saved-heading">Saved places</h2>
+              <span id="point-count" class="point-count">0</span>
+            </div>
+            <p id="empty-message" class="empty-message">
+              Your saved places will appear here.
+            </p>
+            <ul id="point-list" class="point-list"></ul>
+          </section>
+        </aside>
+      </section>
+      <footer>
+        <p>Your places are saved in this browser using local storage.</p>
+      </footer>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

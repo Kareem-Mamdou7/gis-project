@@ -1,0 +1,297 @@
+:root {
+  color: #17231d;
+  background: #f3f6f2;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 38px 0 20px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #39744f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.page-header > p:last-child {
+  margin-bottom: 0;
+  color: #59665e;
+}
+
+.workspace {
+  display: grid;
+  min-height: 570px;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  overflow: hidden;
+  border: 1px solid #dce5dc;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(34 58 42 / 8%);
+}
+
+.map-panel {
+  min-height: 570px;
+  background: #e7eee8;
+}
+
+#map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 570px;
+}
+
+.map-error {
+  position: absolute;
+  z-index: 1000;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #e6c6a5;
+  border-radius: 7px;
+  background: #fff8e9;
+  color: #70491e;
+  font-size: 0.88rem;
+}
+
+.map-error[hidden] {
+  display: none;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #e4e9e4;
+}
+
+.save-panel,
+.saved-panel {
+  padding: 22px;
+}
+
+.save-panel {
+  border-bottom: 1px solid #e4e9e4;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.save-panel > p,
+.empty-message {
+  margin-bottom: 12px;
+  color: #68746d;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.coordinates {
+  min-height: 20px;
+  color: #39744f !important;
+  font-variant-numeric: tabular-nums;
+}
+
+form {
+  display: grid;
+  gap: 9px;
+}
+
+label {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cad6cc;
+  border-radius: 7px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #39744f;
+  box-shadow: 0 0 0 3px rgb(57 116 79 / 14%);
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 7px;
+  background: #286440;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover:not(:disabled) {
+  background: #1f5033;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.status-message {
+  min-height: 18px;
+  margin: 10px 0 0;
+  color: #a33b32;
+  font-size: 0.84rem;
+}
+
+.saved-panel {
+  flex: 1;
+}
+
+.saved-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.point-count {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f1e9;
+  color: #286440;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.point-list {
+  display: grid;
+  max-height: 290px;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.point-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #e3e9e3;
+  border-radius: 8px;
+}
+
+.point-details {
+  min-width: 0;
+}
+
+.point-name {
+  display: block;
+  overflow: hidden;
+  color: #26382c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.point-coordinates {
+  display: block;
+  margin-top: 4px;
+  color: #758078;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.point-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.point-actions button {
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 0.76rem;
+}
+
+.point-actions .delete-button {
+  border: 1px solid #e0c9c7;
+  background: #fff;
+  color: #a33b32;
+}
+
+.point-actions .delete-button:hover {
+  background: #fff2f1;
+}
+
+footer {
+  padding: 14px 2px 0;
+  color: #68746d;
+  font-size: 0.8rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .app {
+    width: min(100% - 24px, 620px);
+    padding-top: 24px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel,
+  #map {
+    min-height: 420px;
+  }
+
+  .sidebar {
+    border-top: 1px solid #e4e9e4;
+    border-left: 0;
+  }
+}
